@@ -3,3 +3,17 @@ dist/
 *.log
 .DS_Store
 Thumbs.db
+
+# Local secrets and runtime files
+.env
+.env.*
+!.env.example
+.dev.vars
+.dev.vars.*
+.wrangler/
+# Dependencies and generated output
+coverage/
+*.tmp
+# Editor and operating system files
+.idea/
+.vscode/

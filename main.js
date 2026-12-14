@@ -708,6 +708,18 @@ const dbIpc = require('./lib/ipc-db').register({
 });
 app.on('before-quit', () => { dbIpc.shutdown().catch(() => {}); });
 
+const mcIpc = require('./lib/ipc-mc').register({
+  ipcMain, dialog, getWindow: () => mainWindow, scope,
+  storePath: path.join(app.getPath('userData'), 'minecraft-servers.json'),
+  auditPath: path.join(app.getPath('userData'), 'minecraft-audit.log'),
+  userAgent: `NexoDev/${app.getVersion()} (https://dev.nexorealm.org)`,
+  secrets: {
+    encrypt: (s) => { if (!secure.usable(safeStorage)) throw new Error('OS keychain encryption is not available (no keyring found); cannot store a password securely.'); return safeStorage.encryptString(s).toString('base64'); },
+    decrypt: (b) => safeStorage.decryptString(Buffer.from(b, 'base64')),
+  },
+});
+app.on('before-quit', () => { mcIpc.shutdown().catch(() => {}); });
+
 const njsIpc = require('./lib/ipc-nodedebug').register({ ipcMain, getWindow: () => mainWindow, scope });
 app.on('before-quit', () => { njsIpc.shutdown().catch(() => {}); });
 

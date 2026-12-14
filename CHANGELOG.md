@@ -1,5 +1,7 @@
 
 ## Unreleased
+### Added
+- Minecraft server tools (Minecraft rail): SFTP/FTP/FTPS file manager (text editor, folder transfer, search, favourites, trash, SSH host-key pinning), RCON console with macros, status ping, world backup, player lists (whitelist/ops/bans), live log tail, `server.properties` editor with presets, MOTD builder, start-script/EULA generator, Paper/Folia/Velocity and Modrinth installers (checksum-verified), per-server read-only mode, audit log, profile import/export, `sftp://` quick connect.
 ### Security
 - Workspace Trust: untrusted folders open in Restricted Mode (no project-local LSP/ESLint/Prettier/venv execution).
 - Electron 31 -> 45; `safeStorage` rejects the Linux `basic_text` backend; Git auth no longer edits the user's git config; `protocol.ext` blocked on clone; CSV formula-injection guard; PTY cwd is scope-checked.
