@@ -58,7 +58,7 @@
     "sql.js": "^1.15.0",
     "ssh2": "^1.17.0",
     "tsserver-host": "npm:typescript@^5.9.3",
-    "typescript-language-server": "^5.3.0",
+    "typescript-language-server": "^6.1.0",
     "ws": "^8.22.0"
   },
   "build": {
